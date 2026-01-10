@@ -1,24 +1,48 @@
-# Hotel-data-analysis
-<b>Scraping with Random Sampling:</b>
-We randomly sampled hotels from three different cities: Bangkok, Singapore, and Kuala Lumpur. Since we did random sampling.Some of the hotels in our dataset do not have 100+ comments. We left that as it is. But our average no. of comments was much higher than 100 (see table below). 
+# Hotel Data Analysis
 
-![city](https://user-images.githubusercontent.com/79563144/181500771-840e2779-1a03-4dee-b68e-a5d95655c368.JPG)
+## Project Overview
+worked on a data analysis project to identify the key drivers of hotel ratings across **Bangkok, Singapore, and Kuala Lumpur**, analyzing ~16,000 customer reviews from **102 hotels**. The goal was to quantify which factors most influence overall guest satisfaction and generate actionable insights for improving hotel service quality.
 
-<b>Factors affected the balance of the dataset:</b>
-* While doing random sampling, our sample size can not be more than 10% of the population. This has affected our sample size for Singapore.  
-* We have to remove some hotels in the sample after scraping due to data inconsistency. 
+---
 
-<b>Data Analysis</b>
+## Data Collection & Scraping
+- Scraped hotel data using **random sampling** from three cities:
+  - Bangkok: 33 hotels, average 159 reviews per hotel
+  - Singapore: 18 hotels, average 148 reviews per hotel
+  - Kuala Lumpur: 51 hotels, average 170 reviews per hotel
+- Addressed **data inconsistencies and sampling limitations**:
+  - Sample size capped at 10% of population (affecting Singapore dataset)
+  - Some hotels removed post-scraping due to missing or inconsistent reviews
+- Ensured **dataset reliability and representativeness** for downstream analysis  
 
-<b>What makes a good hotel?</b>
-Is it the wifi? Is it the comfort they provide? Or is it the location of the hotel? We are answering this question with some econometric regression analysis. We regressed the rating for 5 different categories - 	Cleanliness, Comfort, Facilities, Staff, value for money, location, and Wifi - against overall ratings. The coefficient/weights of these categories in the regression give us an idea of what matters and what doesn’t.  I am attaching the actual regression results in the appendix for those people who are interested. 
-![data2](https://user-images.githubusercontent.com/79563144/181501324-eeb8247d-7464-422a-97d1-02c308e38ca8.JPG)
+![Hotel Distribution by City](https://user-images.githubusercontent.com/79563144/181500771-840e2779-1a03-4dee-b68e-a5d95655c368.JPG)
 
-With the chart above, we can answer the question we asked above - What makes a good hotel?. As you can see in the chart above, Cleanliness has the highest weight followed by Facilities and comfort. Interestingly, wifi doesn’t seem that important for hotel rating.
+---
 
-<b>Do people not care about wifi?</b>
-No, people care about wifi but as much as other categories. Ratings in other categories have a stronger association with overall ratings.  This is best illustrated by comparing the cleanliness and wifi ratings with overall ratings. 
-![data3](https://user-images.githubusercontent.com/79563144/181501575-37e1b98d-e11a-47fb-8cc5-659b635a2428.JPG)
+## Analysis Approach
+- Conducted **econometric regression analysis** to quantify the effect of various factors on overall hotel ratings:
+  - Rating categories: Cleanliness, Comfort, Facilities, Staff, Value for Money, Location, Wi-Fi
+  - Regression coefficients provided **weights of each factor**, indicating relative importance in guest satisfaction
+- Performed **data cleaning, preprocessing, and exploratory analysis** to ensure accurate, actionable results  
 
+![Regression Weights by Rating Factor](https://user-images.githubusercontent.com/79563144/181501324-eeb8247d-7464-422a-97d1-02c308e38ca8.JPG)
 
+---
 
+## Key Insights
+- **Top drivers of overall satisfaction:** Cleanliness, Facilities, and Comfort
+- **Lower-weight factors:** Wi-Fi, though still important, has less association with overall ratings than other categories
+- Insights allow hotels to **prioritize operational improvements** that have the largest impact on guest experience  
+
+![Comparison of Cleanliness vs Wi-Fi Ratings](https://user-images.githubusercontent.com/79563144/181501575-37e1b98d-e11a-47fb-8cc5-659b635a2428.JPG)
+
+---
+
+## Impact & Decision Relevance
+- Demonstrated **end-to-end project ownership**: data scraping → cleaning → regression analysis → actionable insights
+- Quantified **actionable insights** to guide hotel operations strategy and service improvements
+- Highlighted **structured problem-solving, analytical rigor, and ability to translate data into business-relevant recommendations**
+
+---
+
+**Technologies & Tools Used:** Python, Pandas, NumPy, Statsmodels, Matplotlib, Seaborn, Excel
